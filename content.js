@@ -204,17 +204,18 @@ window.CONTENT = {
   storyEnd: "To be continued… 🤍",
 
   /* ---------- Our Places map ----------
-     lat/lng checked against map listings (Dec 2026). Change any of them freely. */
+     lat/lng checked against map listings (Dec 2026). Change any of them freely.
+     Optional: add  photo: "something.jpg"  to any place to show a picture. */
   places: [
-    { name: "Ambleside Beach",          lat: 49.3234, lng: -123.1500, note: "One of our favorite spots. Also where we first went out to talk after we both decided to move forward.", photo: "place-ambleside.jpg" },
-    { name: "Lonsdale Quay",            lat: 49.3104, lng: -123.0818, note: "One of our favorite spots, and where I asked you to be my girlfriend 💍", photo: "place-lonsdale.jpg" },
-    { name: "Cypress Village pop-up",   lat: 49.3484, lng: -123.2216, note: "Where you told me you had feelings for me.", photo: "place-cypress.jpg" },
-    { name: "Oxford St by Mountain Hwy", lat: 49.3056, lng: -123.0300, note: "Our parking-and-talking spot (by Stuffies).", photo: "place-oxford.jpg" },
-    { name: "Lower Seymour Conservation Reserve", lat: 49.3504, lng: -123.0148, note: "Chilling, movies in the back of the car.", photo: "place-seymour.jpg" },
-    { name: "English Bay",              lat: 49.2863, lng: -123.1435, note: "Fireworks in July 🎆", photo: "place-englishbay.jpg" },
+    { name: "Ambleside Beach",          lat: 49.3234, lng: -123.1500, note: "One of our favorite spots. Also where we first went out to talk after we both decided to move forward." },
+    { name: "Lonsdale Quay",            lat: 49.3104, lng: -123.0818, note: "One of our favorite spots, and where I asked you to be my girlfriend 💍" },
+    { name: "Cypress Village pop-up",   lat: 49.3484, lng: -123.2216, note: "Where you told me you had feelings for me." },
+    { name: "Oxford St by Mountain Hwy", lat: 49.3056, lng: -123.0300, note: "Our parking-and-talking spot (by Stuffies)." },
+    { name: "Lower Seymour Conservation Reserve", lat: 49.3504, lng: -123.0148, note: "Chilling, movies in the back of the car." },
+    { name: "English Bay",              lat: 49.2863, lng: -123.1435, note: "Fireworks in July 🎆" },
     // Breka has two downtown spots. This pin is 812 Bute St.
     // If it was Davie St instead, use lat: 49.2786, lng: -123.1290
-    { name: "Breka Bakery, downtown",   lat: 49.2856, lng: -123.1272, note: "Your birthday. You became my wallpaper.", photo: "place-breka.jpg" },
+    { name: "Breka Bakery, downtown",   lat: 49.2856, lng: -123.1272, note: "Your birthday. You became my wallpaper." },
   ],
 
   /* ---------- Bucket list ----------
