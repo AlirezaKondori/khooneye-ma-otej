@@ -18,6 +18,8 @@
 .map-box{position:relative;height:min(58svh,440px);border-radius:20px;overflow:hidden;border:1px solid rgba(230,194,127,.35);
   box-shadow:0 18px 40px rgba(0,0,0,.5), 0 0 30px rgba(233,138,156,.12)}
 #map{position:absolute;inset:0;background:#15132b}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.78) contrast(1.05) saturate(.55)}
+.map-box::after{content:"";position:absolute;inset:0;z-index:401;pointer-events:none;background:linear-gradient(160deg,rgba(110,35,90,.22),rgba(40,55,130,.18))}
 .leaflet-container{font-family:var(--sans)}
 .leaflet-control-attribution{background:rgba(13,11,31,.7)!important;color:rgba(247,201,209,.6)!important;font-size:9px}
 .leaflet-control-attribution a{color:var(--gold)!important}
@@ -76,9 +78,10 @@
   var markers = [];
   if (window.L) {
     var map = L.map('map', { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    // Free OpenStreetMap tiles (no key, no sign-up), darkened with CSS to match the theme.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     places.forEach(function(p, i){
       var icon = L.divIcon({ className: 'hm' + (special.test(p.note) ? ' special' : ''), html: KM.HEART, iconSize: [34, 34], iconAnchor: [17, 30], popupAnchor: [0, -26] });

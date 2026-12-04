@@ -10,4 +10,4 @@ Plain HTML/CSS/JS, no build step. GitHub Pages serves it straight from the `main
 Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 Pages: `index.html` (home) · `chapter.html?m=6` (6 months) · `rooms/` (letters, jar, story, places, bucket, words).
-Map: Leaflet + OpenStreetMap / CARTO dark tiles. No analytics, no tracking, no keys.
+Map: Leaflet + free OpenStreetMap tiles (darkened with CSS). No analytics, no tracking, no keys.
