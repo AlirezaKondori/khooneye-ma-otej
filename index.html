@@ -121,7 +121,7 @@
 
   <div class="countdowns">
     <div class="cd glass reveal"><div class="t" id="nextLabel"></div><div class="v" id="nextVal"></div><div class="d" id="nextDate"></div></div>
-    <div class="cd glass reveal" id="pctCard"><div class="t">This month of us</div><div class="v" id="pctVal"></div><div class="d">done, so far 🤍</div></div>
+    <div class="cd glass reveal" id="pctCard"><div class="t">This month of us</div><div class="v" id="pctVal"></div><div class="d">done, so far ❤️</div></div>
     <div class="cd glass year reveal"><div class="t" id="yearLabel"></div><div class="v" id="yearVal"></div><div class="d" id="yearDate"></div></div>
   </div>
 
@@ -191,7 +191,7 @@
     var n = KM.monthsTogether(now);
     var last = KM.monthiversary(n), next = KM.monthiversary(n + 1);
     var days = Math.floor((now - last) / 86400000);
-    $('#ym').textContent = n + (n === 1 ? ' month, ' : ' months, ') + days + (days === 1 ? ' day' : ' days') + ' 🤍';
+    $('#ym').textContent = n + (n === 1 ? ' month, ' : ' months, ') + days + (days === 1 ? ' day' : ' days') + ' ❤️';
 
     $('#nextLabel').textContent = 'Until ' + monthName(n + 1) + ' ✨';
     $('#nextVal').textContent = short(span(next - now));
@@ -228,7 +228,7 @@
         '<span class="nm">' + esc(label) + '</span>' +
         '<span class="fa" lang="fa" dir="rtl">' + esc(ch.titleFa || (faNum + ' ماهِ ما')) + '</span></a>';
     } else {
-      var msg = now >= opens ? 'Coming soon 🤍' : 'Opens ' + KM.fmtDate(opens);
+      var msg = now >= opens ? 'Coming soon ❤️' : 'Opens ' + KM.fmtDate(opens);
       html += '<button class="door locked" type="button" data-msg="' + esc(msg) + '" aria-label="' + esc(label + ', locked. ' + msg) + '">' +
         '<span class="em">🔒</span>' +
         '<span class="nm">' + esc(label) + '</span>' +

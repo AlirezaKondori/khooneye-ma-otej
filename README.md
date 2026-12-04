@@ -1,6 +1,6 @@
 # خونه‌ی ما · Khooneye Ma
 
-Our home on the internet. 🏠🤍
+Our home on the internet. 🏠❤️
 
 - **Edit words:** `content.js` (everything: moments, letters, reasons, timeline, places, bucket list, nicknames, songs).
 - **Add photos:** `/images/`, see `images/README.md` for the checklist and resizing.

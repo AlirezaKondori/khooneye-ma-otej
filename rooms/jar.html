@@ -109,7 +109,7 @@
   var busy = false;
   function draw(){
     if (busy || !total) return; busy = true;
-    if (bag.pos >= total) { bag = { total: total, order: shuffled(), pos: 0, round: (bag.round || 1) + 1 }; window.__jar = bag; KM.toast('You read all ' + total + '! Refilling the jar 🤍'); }
+    if (bag.pos >= total) { bag = { total: total, order: shuffled(), pos: 0, round: (bag.round || 1) + 1 }; window.__jar = bag; KM.toast('You read all ' + total + '! Refilling the jar ❤️'); }
     var idx = bag.order[bag.pos];
     bag.pos++; save();
     var jar = $('#jar');

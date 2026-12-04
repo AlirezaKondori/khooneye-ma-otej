@@ -83,11 +83,11 @@
     $('#items').innerHTML = items.map(function(b, i){
       var d = isDone(b);
       return '<button class="item glass' + (d ? ' done' : '') + '" type="button" data-i="' + i + '" aria-pressed="' + d + '">' +
-        '<span class="box">' + CHECK + '</span><span class="em">' + esc(b.emoji || '🤍') + '</span>' +
+        '<span class="box">' + CHECK + '</span><span class="em">' + esc(b.emoji || '❤️') + '</span>' +
         '<span class="tx"><b>' + esc(b.text) + '</b><small>' + esc(doneLabel(b)) + '</small></span></button>';
     }).join('');
     var n = items.filter(isDone).length;
-    $('#progress').textContent = n + ' of ' + items.length + ' done together 🤍';
+    $('#progress').textContent = n + ' of ' + items.length + ' done together ❤️';
   }
   render();
 

@@ -51,7 +51,7 @@ Put them in `/images/` with the names you used (see `images/README.md` for how t
 
 - A month with a chapter block **and** no `opensOn` (or an `opensOn` in the past) is an open door.
 - A month with a chapter block whose `opensOn` is in the future shows 🔒 "Opens Jan 6, 2027".
-- A month with **no** block yet shows 🔒 "Opens …" before its date and "Coming soon 🤍" after it, so you've got a gentle buffer if you're late.
+- A month with **no** block yet shows 🔒 "Opens …" before its date and "Coming soon ❤️" after it, so you've got a gentle buffer if you're late.
 - Locked doors are shown up to 1 year. After that, each new chapter you add gets its own door (13, 14, …).
 - The date of each door comes from `anniversary` at the top of `content.js` (June 6, 2026, 9:30 PM Vancouver).
 

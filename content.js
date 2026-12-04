@@ -28,7 +28,7 @@ window.CONTENT = {
     subtitle:   "Being with you feels like home.",
     subtitleFa: "کنار تو بودن یعنی خونه.",
     heroPhoto:  "hero.jpg",
-    yearLabel:  "Until one whole year of us 🤍",
+    yearLabel:  "Until one whole year of us ❤️",
     yearLabelFa: "تا یک سالِ کاملِ ما",
   },
 
@@ -202,7 +202,7 @@ window.CONTENT = {
     { when: "June 6, 2026",           title: "Will you be my girlfriend?",  text: "At Lonsdale Quay, around 9:30 PM. You said yes." },
     { when: "Dec 6, 2026",            title: "Six months.",                 text: "And this is just the beginning…", photo: "story-6months.jpg" },
   ],
-  storyEnd: "To be continued… 🤍",
+  storyEnd: "To be continued… ❤️",
 
   /* ---------- Our Places map ----------
      lat/lng checked against map listings (Dec 2026). Change any of them freely.
