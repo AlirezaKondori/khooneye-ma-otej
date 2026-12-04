@@ -156,7 +156,7 @@ body{-webkit-user-select:none;user-select:none}
   <div id="dots" class="hide"></div>
 </div>
 
-<script src="content.js"></script>
+<script>/* always load the newest words */document.write('<script src="content.js?v=' + Date.now() + '"><\/script>');</script>
 <script src="assets/common.js"></script>
 <script>
 (function(){
