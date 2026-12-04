@@ -103,8 +103,8 @@ window.CONTENT = {
         },
         {
           month: "November", monthFa: "نوامبر",
-          title: "Movie night, our way",
-          text: "Watching Subservience in the back of my car with you. Some of my favorite nights are the simple ones, just us.",
+          title: "Outlet mall dates",
+          text: "Wandering the outlet mall with you. We spent forever in Banana Republic and walked out with absolutely nothing, and it was still one of my favorite days.",
           photo: "november.jpg",
         },
       ],

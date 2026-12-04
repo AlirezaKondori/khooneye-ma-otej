@@ -14,7 +14,7 @@ Before uploading, shrink them for phones (≤ ~400 KB, ≤ 1400 px wide). See th
 - [x] `august.jpg`: August (still to write!)
 - [x] `september.jpg`: My new wallpaper (her birthday, Breka)
 - [x] `october.jpg`: Superman & Superwoman
-- [ ] `november.jpg`: Movie night, our way (no photo yet, shows a heart until added)
+- [x] `november.jpg`: Outlet mall dates
 
 ## Our Story (timeline)
 - [x] `story-2019.jpg`: We met
