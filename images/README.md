@@ -14,14 +14,11 @@ Before uploading, shrink them for phones (≤ ~400 KB, ≤ 1400 px wide). See th
 - [x] `august.jpg`: August (still to write!)
 - [x] `september.jpg`: My new wallpaper (her birthday, Breka)
 - [x] `october.jpg`: Superman & Superwoman
-- [ ] `november.jpg`: Movie night, our way
+- [ ] `november.jpg`: Movie night, our way (no photo yet, shows a heart until added)
 
 ## Our Story (timeline)
 - [ ] `story-2019.jpg`: We met
 - [x] `story-2021.jpg`: Graduation & college
-- [ ] `story-cypress.jpg`: You told me (Cypress Village pop-up)
-- [ ] `story-first-date.jpg`: Our first date
-- [ ] `story-june6.jpg`: Will you be my girlfriend? (Lonsdale Quay)
 - [ ] `story-6months.jpg`: Six months
 
 ## Optional gallery (home page, "A few more of us")

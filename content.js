@@ -187,7 +187,8 @@ window.CONTENT = {
     "Because you're you, and there's no one else like you.",
   ],
 
-  /* ---------- Our Story timeline (photo is optional) ---------- */
+  /* ---------- Our Story timeline ----------
+     photo is optional: add  , photo: "name.jpg"  to any line to give it a picture. */
   story: [
     { when: "Fall 2019",              title: "We met.",                     text: "Somewhere between September and winter 2019. Neither of us knew yet.", photo: "story-2019.jpg" },
     { when: "2019–2021",              title: "Friends.",                    text: "Years of knowing each other, slowly growing closer." },
@@ -195,10 +196,10 @@ window.CONTENT = {
     { when: "College years",          title: "Still here.",                 text: "Even when the friend group drifted apart, our friendship stayed." },
     { when: "Late 2024 – early 2025", title: "A quiet stretch.",            text: "We stopped talking for a little while." },
     { when: "Feb 23, 2026",           title: "I reached out.",              text: "I told you I missed having you in my life and wanted to talk and hang out again. Best text I ever sent." },
-    { when: "Apr 19, 2026",           title: "You told me.",                text: "At the Cypress Village pop-up, you told me you had feelings for me.", photo: "story-cypress.jpg" },
-    { when: "Apr 22, 2026",           title: "Our first date.",             text: "", photo: "story-first-date.jpg" },
+    { when: "Apr 19, 2026",           title: "You told me.",                text: "At the Cypress Village pop-up, you told me you had feelings for me." },
+    { when: "Apr 22, 2026",           title: "Our first date.",             text: "" },
     { when: "Early June 2026",        title: "I love you.",                 text: "The first \"dooset daram.\"" },
-    { when: "June 6, 2026",           title: "Will you be my girlfriend?",  text: "At Lonsdale Quay, around 9:30 PM. You said yes.", photo: "story-june6.jpg" },
+    { when: "June 6, 2026",           title: "Will you be my girlfriend?",  text: "At Lonsdale Quay, around 9:30 PM. You said yes." },
     { when: "Dec 6, 2026",            title: "Six months.",                 text: "And this is just the beginning…", photo: "story-6months.jpg" },
   ],
   storyEnd: "To be continued… 🤍",
