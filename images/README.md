@@ -17,7 +17,7 @@ Before uploading, shrink them for phones (≤ ~400 KB, ≤ 1400 px wide). See th
 - [ ] `november.jpg`: Movie night, our way (no photo yet, shows a heart until added)
 
 ## Our Story (timeline)
-- [ ] `story-2019.jpg`: We met
+- [x] `story-2019.jpg`: We met
 - [x] `story-2021.jpg`: Graduation & college
 - [ ] `story-6months.jpg`: Six months
 
