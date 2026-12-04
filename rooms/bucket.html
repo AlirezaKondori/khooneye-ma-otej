@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Bucket List · Khooneye Ma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.feat{position:relative;overflow:hidden;padding:22px 18px 20px;text-align:center;margin-bottom:18px;border-color:rgba(230,194,127,.55)}
+.feat .sky{position:relative;height:96px;width:330px;max-width:100%;margin:-4px auto 6px}
+.feat .sky svg.route{position:absolute;inset:0;width:100%;height:100%}
+.feat .sky .route path{fill:none;stroke:rgba(230,194,127,.5);stroke-width:1.5;stroke-dasharray:3 6}
+.feat .plane{position:absolute;left:0;top:0;font-size:26px;offset-path:path("M 15 80 C 100 0, 220 0, 315 50");offset-rotate:auto 45deg;animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.feat .pins{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:space-between;padding:0 2px;font-size:18px}
+.feat .lbl{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.feat h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;color:var(--cream);margin-top:6px;line-height:1.2}
+.feat p{font-family:var(--letter);font-size:18px;color:rgba(247,201,209,.85);margin-top:6px}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 14px;text-align:left;transition:transform .2s}
+.item:active{transform:scale(.98)}
+.box{flex:0 0 30px;height:30px;border-radius:9px;border:1.5px solid rgba(230,194,127,.6);display:grid;place-items:center;background:rgba(13,11,31,.4);transition:all .35s}
+.box svg{width:18px;height:18px;fill:none;stroke:var(--night);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease .1s}
+.item.done .box{background:linear-gradient(145deg,#f6dfa8,#e6c27f 50%,#e98a9c);border-color:transparent;box-shadow:0 0 14px rgba(230,194,127,.6)}
+.item.done .box svg{stroke-dashoffset:0}
+.item .em{font-size:22px;flex:0 0 auto}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;color:var(--cream);line-height:1.25}
+.item .tx small{display:block;font-size:12px;letter-spacing:.04em;color:var(--gold);margin-top:3px;opacity:0;max-height:0;transition:opacity .4s, max-height .4s}
+.item.done .tx small{opacity:.85;max-height:40px}
+.item.done .tx b{color:rgba(251,244,231,.75)}
+.spark{position:absolute;pointer-events:none;font-size:14px;animation:spark .9s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+.progress{text-align:center;margin:20px 0 0;font-family:var(--serif);font-style:italic;color:rgba(247,201,209,.75);font-size:16px}
+.note-small{text-align:center;font-size:12px;color:rgba(247,201,209,.45);margin-top:8px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="page">
+  <div class="topbar"><a class="back" href="../">← Home 🏠</a></div>
+  <header class="page-head">
+    <span class="icon">🌍</span>
+    <h1>Bucket List</h1>
+    <div class="fa-title" lang="fa" dir="rtl">رویاهامون</div>
+    <p>Everything we're going to do together. Tap one when we've done it.</p>
+  </header>
+  <div id="feat"></div>
+  <div class="items" id="items"></div>
+  <div class="progress" id="progress"></div>
+  <div class="note-small">Ticks you make here are saved on this phone.</div>
+</main>
+
+<script src="../content.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+  var items = (C.bucket || []).filter(function(b){ return b && String(b.text || '').trim(); });
+  var mine = KM.store.get('bucket', {});   // { "text": "Dec 6, 2026" } or { "text": false }
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function isDone(b){ var k = b.text; return mine.hasOwnProperty(k) ? !!mine[k] : !!b.done; }
+  function doneLabel(b){ var k = b.text; return (mine[k] && typeof mine[k] === 'string') ? 'Done · ' + mine[k] : (b.doneDate ? 'Done · ' + b.doneDate : 'Done ✨'); }
+
+  var feat = items.filter(function(b){ return b.featured; })[0];
+  if (feat) {
+    $('#feat').innerHTML = '<div class="feat glass reveal"><div class="lbl">Her dream · our plan</div>' +
+      '<div class="sky"><svg class="route" viewBox="0 0 330 96"><path d="M 15 80 C 100 0, 220 0, 315 50"/></svg><span class="plane">✈️</span>' +
+      '<div class="pins"><span>🏠</span><span>🗼</span></div></div>' +
+      '<h2>' + esc(feat.text) + ' ' + esc(feat.emoji || '') + '</h2><p>I want to be the one who takes you there.</p></div>';
+  }
+  function render(){
+    $('#items').innerHTML = items.map(function(b, i){
+      var d = isDone(b);
+      return '<button class="item glass' + (d ? ' done' : '') + '" type="button" data-i="' + i + '" aria-pressed="' + d + '">' +
+        '<span class="box">' + CHECK + '</span><span class="em">' + esc(b.emoji || '🤍') + '</span>' +
+        '<span class="tx"><b>' + esc(b.text) + '</b><small>' + esc(doneLabel(b)) + '</small></span></button>';
+    }).join('');
+    var n = items.filter(isDone).length;
+    $('#progress').textContent = n + ' of ' + items.length + ' done together 🤍';
+  }
+  render();
+
+  function sparkle(el){
+    var r = el.getBoundingClientRect(), box = el.querySelector('.box').getBoundingClientRect();
+    for (var i = 0; i < 9; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark'; s.textContent = ['✨', '⭐', '💛', '✨'][i % 4];
+      var a = Math.PI * 2 * i / 9;
+      s.style.cssText = 'left:' + (box.left - r.left + 8) + 'px;top:' + (box.top - r.top + 6) + 'px;--dx:' + (Math.cos(a) * 46).toFixed(0) + 'px;--dy:' + (Math.sin(a) * 34).toFixed(0) + 'px';
+      el.appendChild(s);
+      setTimeout(function(x){ return function(){ x.remove(); }; }(s), 950);
+    }
+  }
+  $('#items').addEventListener('click', function(e){
+    var el = e.target.closest('.item'); if (!el) return;
+    var b = items[+el.getAttribute('data-i')];
+    var now = !isDone(b);
+    mine[b.text] = now ? new Date().toLocaleDateString('en-US', { timeZone: KM.TZ, month: 'short', day: 'numeric', year: 'numeric' }) : false;
+    KM.store.set('bucket', mine);
+    render();
+    var fresh = $('#items').querySelector('[data-i="' + el.getAttribute('data-i') + '"]');
+    if (now && fresh) { sparkle(fresh); var r = fresh.getBoundingClientRect(); KM.burst(r.left + 30, r.top + r.height / 2, 6, true); }
+  });
+
+  KM.footer();
+  KM.reveal(document);
+})();
+</script>
+</body>
+</html>

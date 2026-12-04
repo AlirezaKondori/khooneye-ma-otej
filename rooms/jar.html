@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Reasons Jar · Khooneye Ma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AB%99%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.jar-wrap{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.jar{position:relative;width:min(220px,58vw);aspect-ratio:.78;cursor:pointer;transition:transform .2s}
+.jar:active{transform:scale(.97)}
+.jar.wobble{animation:wobble .6s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}85%{transform:rotate(1.5deg)}}
+.jar::before{content:"";position:absolute;inset:-18%;background:radial-gradient(closest-side,rgba(233,138,156,.22),transparent);z-index:-1;animation:pulse 3.2s ease-in-out infinite}
+.lid{position:absolute;left:16%;right:16%;top:0;height:11%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f6dfa8,#c99a4b 70%,#8a6a2c);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.lid::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-18%;height:30%;border-radius:4px;background:linear-gradient(180deg,#e6c27f,#a8853f)}
+.ribbon{position:absolute;left:50%;top:13%;transform:translateX(-50%);font-size:22px;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.glass-body{position:absolute;left:4%;right:4%;top:13%;bottom:0;border-radius:26% 26% 18% 18% / 14% 14% 10% 10%;overflow:hidden;
+  background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 30%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.12));
+  border:1.5px solid rgba(247,201,209,.35);box-shadow:inset 0 0 30px rgba(233,138,156,.18), 0 18px 34px rgba(0,0,0,.45)}
+.glass-body::after{content:"";position:absolute;left:12%;top:8%;width:9%;height:62%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.note{position:absolute;width:24%;aspect-ratio:1.5;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:opacity .4s, transform .4s}
+.note::after{content:"";position:absolute;left:0;right:0;top:48%;height:1px;background:rgba(0,0,0,.12)}
+.note.gone{opacity:0;transform:translateY(-30px) scale(.6)}
+.counter{margin-top:22px;font-size:13px;letter-spacing:.06em;color:rgba(247,201,209,.65);text-align:center;min-height:18px}
+.reason{position:relative;margin:22px auto 0;width:100%;max-width:360px;min-height:150px;padding:28px 22px 22px;text-align:center;border-radius:6px;color:var(--ink);
+  background-color:var(--cream);background-image:radial-gradient(130% 90% at 50% 0%, rgba(255,255,255,.6), transparent 60%), linear-gradient(180deg,#fdf7ec,#f3e6cf);
+  box-shadow:0 18px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(201,154,75,.25);opacity:0;transform:translateY(-60px) scale(.4) rotate(-8deg);transform-origin:50% 0}
+.reason.pop{animation:unfold .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes unfold{0%{opacity:0;transform:translateY(-90px) scale(.3) rotate(-10deg)}55%{opacity:1;transform:translateY(6px) scale(1.03) rotate(1deg)}100%{opacity:1;transform:none}}
+.reason .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#b0607d}
+.reason p{font-family:var(--serif);font-style:italic;font-size:clamp(20px,6vw,23px);line-height:1.4;color:#5a2240;margin-top:10px}
+.reason .h{position:absolute;left:50%;bottom:10px;width:14px;height:14px;margin-left:-7px;fill:var(--rose);opacity:.7}
+.reason::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,154,75,.35);border-radius:4px;pointer-events:none}
+.tap{margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="page">
+  <div class="topbar"><a class="back" href="../">← Home 🏠</a></div>
+  <header class="page-head">
+    <span class="icon">🫙</span>
+    <h1>Reasons Jar</h1>
+    <div class="fa-title" lang="fa" dir="rtl">شیشه‌ی دلیل‌ها</div>
+    <p>Why I love you, one little note at a time.</p>
+  </header>
+  <div class="jar-wrap">
+    <div class="jar" id="jar" role="button" aria-label="Take a reason out of the jar" tabindex="0">
+      <div class="glass-body" id="notes"></div>
+      <div class="lid"></div>
+      <div class="ribbon">🎀</div>
+    </div>
+    <div class="hint pulse tap" id="tapHint">Tap the jar</div>
+    <div class="counter" id="count"></div>
+    <div class="reason" id="reason" aria-live="polite"></div>
+  </div>
+</main>
+
+<script src="../content.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+  var reasons = (C.reasons || []).filter(function(r){ return r && String(r).trim(); });
+  var total = reasons.length;
+
+  /* shuffle bag: every reason once before any repeats. Remembered on this phone. */
+  function shuffled(){
+    var a = reasons.map(function(_, i){ return i; });
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  var bag = KM.store.get('jar', null);
+  if (!bag || bag.total !== total || !Array.isArray(bag.order) || bag.order.length !== total) bag = { total: total, order: shuffled(), pos: 0, round: 1 };
+  function save(){ KM.store.set('jar', bag); }
+  window.__jar = bag; // for testing
+
+  /* paper notes inside the jar */
+  var colors = ['#f7c9d1', '#fbf4e7', '#e6c27f', '#e98a9c', '#f3d9b0', '#d9b8e8'];
+  var notesEl = $('#notes'), noteEls = [];
+  for (var i = 0; i < Math.min(total, 24); i++) {
+    var n = document.createElement('i');
+    n.className = 'note';
+    var row = Math.floor(i / 4), col = i % 4;
+    n.style.cssText = 'left:' + (6 + col * 22 + (row % 2) * 8 + Math.random() * 4) + '%;bottom:' + (4 + row * 11 + Math.random() * 3) + '%;background:' + colors[i % colors.length] +
+      ';transform:rotate(' + ((Math.random() - .5) * 50).toFixed(0) + 'deg)';
+    notesEl.appendChild(n); noteEls.push(n);
+  }
+  function syncNotes(){
+    var left = total - bag.pos;
+    var showN = Math.ceil(noteEls.length * left / Math.max(1, total));
+    noteEls.forEach(function(n, k){ n.classList.toggle('gone', k >= showN); });
+  }
+  function updateCount(){
+    $('#count').textContent = bag.pos === 0 ? total + ' little reasons inside' : 'Reason ' + bag.pos + ' of ' + total;
+  }
+  syncNotes(); updateCount();
+
+  var busy = false;
+  function draw(){
+    if (busy || !total) return; busy = true;
+    if (bag.pos >= total) { bag = { total: total, order: shuffled(), pos: 0, round: (bag.round || 1) + 1 }; window.__jar = bag; KM.toast('You read all ' + total + '! Refilling the jar 🤍'); }
+    var idx = bag.order[bag.pos];
+    bag.pos++; save();
+    var jar = $('#jar');
+    jar.classList.remove('wobble'); void jar.offsetWidth; jar.classList.add('wobble');
+    $('#tapHint').classList.remove('pulse'); $('#tapHint').style.opacity = .5; $('#tapHint').textContent = 'Tap for another';
+    var card = $('#reason');
+    card.classList.remove('pop'); void card.offsetWidth;
+    card.innerHTML = '<div class="n">Reason ' + bag.pos + ' of ' + total + '</div><p>' + esc(reasons[idx]) + '</p>' + KM.HEART.replace('<svg ', '<svg class="h" ');
+    card.setAttribute('data-idx', idx);
+    setTimeout(function(){
+      card.classList.add('pop');
+      var r = jar.getBoundingClientRect();
+      KM.burst(r.left + r.width / 2, r.top + 10, 8, true);
+    }, KM.reduced ? 0 : 250);
+    syncNotes(); updateCount();
+    if (bag.pos === total) setTimeout(function(){ $('#count').textContent = 'That\'s all ' + total + '… for now ✨ (tap to start again)'; }, 400);
+    setTimeout(function(){ busy = false; }, KM.reduced ? 50 : 650);
+  }
+  $('#jar').addEventListener('click', draw);
+  $('#jar').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
+  $('#reason').addEventListener('click', draw);
+
+  KM.footer();
+})();
+</script>
+</body>
+</html>

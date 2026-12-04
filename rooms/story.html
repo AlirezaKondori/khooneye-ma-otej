@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Story · Khooneye Ma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(230,194,127,.1),rgba(230,194,127,.6) 10%,rgba(233,138,156,.6) 90%,rgba(233,138,156,.1))}
+.ev{position:relative;margin-bottom:18px}
+.ev .dot{position:absolute;left:-34px;top:16px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--night);border:1.5px solid var(--gold);box-shadow:0 0 12px rgba(230,194,127,.4)}
+.ev .dot svg{width:12px;height:12px;fill:var(--rose)}
+.ev.big .dot{border-color:var(--rose);box-shadow:0 0 18px rgba(233,138,156,.7)}
+.ev.big .dot svg{animation:beat 1.8s ease-in-out infinite}
+.ev .card{padding:16px 16px 16px}
+.ev .when{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.ev h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;line-height:1.25;color:var(--cream);margin-top:4px}
+.ev p{font-family:var(--letter);font-size:19px;line-height:1.45;color:rgba(251,244,231,.85);margin-top:6px}
+.ev .ph{margin-top:12px;border-radius:10px;aspect-ratio:4/3}
+.ev.big .card{border-color:rgba(233,138,156,.55);box-shadow:0 12px 28px rgba(0,0,0,.35), 0 0 24px rgba(233,138,156,.18), inset 0 0 24px rgba(233,138,156,.1)}
+.tbc{text-align:center;font-family:var(--script);font-size:38px;color:var(--blush);text-shadow:0 0 20px rgba(233,138,156,.45);margin:26px 0 0}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="page">
+  <div class="topbar"><a class="back" href="../">← Home 🏠</a></div>
+  <header class="page-head">
+    <span class="icon">📖</span>
+    <h1>Our Story</h1>
+    <div class="fa-title" lang="fa" dir="rtl">داستان ما</div>
+    <p>Seven years of friendship, and then… us.</p>
+  </header>
+  <div class="timeline" id="tl"></div>
+  <div class="tbc reveal" id="tbc"></div>
+</main>
+
+<script src="../content.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+  var bigOnes = /girlfriend|six months|i love you|you told me/i;
+  $('#tl').innerHTML = (C.story || []).filter(function(e){ return e && e.title; }).map(function(e){
+    return '<div class="ev reveal' + (bigOnes.test(e.title) ? ' big' : '') + '">' +
+      '<div class="dot">' + KM.HEART + '</div>' +
+      '<div class="card glass"><div class="when">' + esc(e.when) + '</div><h3>' + esc(e.title) + '</h3>' +
+      (e.text ? '<p>' + esc(e.text) + '</p>' : '') +
+      (e.photo ? KM.photoHTML(e.photo, e.title) : '') + '</div></div>';
+  }).join('');
+  $('#tbc').textContent = C.storyEnd || 'To be continued… 🤍';
+  KM.wirePhotos(document);
+  KM.footer();
+  KM.reveal(document);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* Khooneye Ma: shared styles. Palette, fonts and motion copied from the 5-month card. */
+:root{
+  --night:#0d0b1f; --plum:#2c1338; --midnight:#151b3d;
+  --rose:#e98a9c; --blush:#f7c9d1; --gold:#e6c27f; --gold-deep:#c99a4b;
+  --cream:#fbf4e7; --ink:#3a1e2e;
+  --script:"Great Vibes", cursive;
+  --serif:"Playfair Display", Georgia, serif;
+  --letter:"Cormorant Garamond", Georgia, serif;
+  --sans:"Jost", -apple-system, system-ui, sans-serif;
+  --fa:"Vazirmatn", Tahoma, sans-serif;
+  --fa-script:"Aref Ruqaa", "Vazirmatn", serif;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
+  --card-bg:linear-gradient(150deg,rgba(80,30,80,.72),rgba(30,25,70,.72));
+  --card-border:1px solid rgba(230,194,127,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--blush);-webkit-font-smoothing:antialiased;min-height:100%;overflow-x:hidden;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[dir="rtl"],.fa{font-family:var(--fa);direction:rtl;unicode-bidi:isolate}
+img{max-width:100%}
+
+/* ---------- background (fixed, behind everything) ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 15% -5%, rgba(110,35,90,.55), transparent 60%),
+    radial-gradient(100% 60% at 100% 105%, rgba(40,55,130,.55), transparent 60%),
+    radial-gradient(80% 50% at 50% 50%, rgba(60,20,70,.35), transparent 70%),
+    linear-gradient(180deg, #120d26 0%, var(--night) 55%, #0b0a1c 100%)}
+#stars,#hearts{position:absolute;inset:0;overflow:hidden}
+#burst{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+.fh{position:absolute;bottom:-40px;color:var(--rose);animation:floatUp var(--dur,9s) linear forwards}
+.fh svg{display:block;width:100%;height:100%;fill:currentColor;animation:sway var(--sw,3.5s) ease-in-out infinite alternate}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:var(--op,.5)}80%{opacity:var(--op,.5)}100%{transform:translateY(calc(-100vh - 80px));opacity:0}}
+@keyframes sway{from{transform:translateX(calc(var(--sx,14px) * -1)) rotate(-10deg)}to{transform:translateX(var(--sx,14px)) rotate(10deg)}}
+.bh{position:absolute;width:var(--s,18px);height:var(--s,18px);margin:calc(var(--s,18px) / -2) 0 0 calc(var(--s,18px) / -2);color:var(--c,var(--rose));
+  animation:burst var(--t,1.3s) cubic-bezier(.15,.7,.3,1) forwards}
+.bh svg{width:100%;height:100%;fill:currentColor;display:block;filter:drop-shadow(0 0 6px currentColor)}
+@keyframes burst{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
+
+/* ---------- shared bits ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes glowIn{from{opacity:0;transform:scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px) rotate(-1.5deg)}30%{transform:translateX(6px) rotate(1.5deg)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.hint{font-family:var(--sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,201,209,.55);font-weight:300}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;min-height:46px;padding:0 26px;border-radius:999px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(230,194,127,.5);background:linear-gradient(180deg,rgba(230,194,127,.12),rgba(230,194,127,.04));
+  box-shadow:0 0 22px rgba(230,194,127,.12);transition:opacity .6s, transform .2s, box-shadow .3s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{color:var(--blush);border-color:rgba(247,201,209,.3);background:rgba(247,201,209,.05);box-shadow:none}
+
+/* photo with soft fallback */
+.ph{position:relative;overflow:hidden;background:linear-gradient(145deg,#5c1c37 0%,#3b2a6e 55%,#1c1a4a 100%)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.ph img.loaded{opacity:1}
+.ph .ph-heart{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.ph .ph-heart svg{width:30%;max-width:56px;fill:rgba(247,201,209,.55);filter:drop-shadow(0 0 14px rgba(233,138,156,.6));animation:beat 2.2s ease-in-out infinite}
+.ph.missing .ph-heart{opacity:1}
+.ph.missing img{display:none}
+
+/* ---------- scrolling hub pages ---------- */
+.page{position:relative;z-index:2;min-height:100vh;min-height:100svh;
+  padding:calc(var(--st) + 18px) calc(var(--sr) + 18px) calc(var(--sb) + 28px) calc(var(--sl) + 18px);
+  max-width:520px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(230,194,127,.3);background:rgba(13,11,31,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.back:active{transform:scale(.96)}
+.page-head{text-align:center;margin:10px 0 26px;animation:rise .9s ease both}
+.page-head .icon{font-size:36px;display:block;margin-bottom:4px}
+.page-head h1{font-family:var(--script);font-weight:400;font-size:clamp(44px,13vw,56px);line-height:1.1;color:var(--blush);text-shadow:0 0 24px rgba(233,138,156,.45)}
+.page-head .fa-title{font-family:var(--fa-script);color:var(--gold);font-size:22px;margin-top:2px}
+.page-head p{font-family:var(--serif);font-style:italic;color:rgba(247,201,209,.75);font-size:16px;margin-top:10px;line-height:1.45}
+.section-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--blush);text-align:center;margin:38px 0 4px}
+.section-sub{font-family:var(--fa);font-weight:300;color:var(--gold);font-size:15px;text-align:center;margin-bottom:16px;opacity:.85}
+.glass{background:var(--card-bg);border:var(--card-border);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.35), inset 0 0 24px rgba(233,138,156,.08)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+footer.love{position:relative;z-index:2;text-align:center;padding:40px 20px calc(var(--sb) + 34px)}
+footer.love .heart{width:20px;height:20px;fill:var(--rose);animation:beat 1.8s ease-in-out infinite;display:block;margin:0 auto 10px}
+footer.love .en{font-family:var(--script);font-size:30px;color:var(--blush);text-shadow:0 0 20px rgba(233,138,156,.4)}
+footer.love .fa{font-family:var(--fa-script);color:var(--gold);font-size:20px;margin-top:4px}
+footer.love .from{font-family:var(--serif);font-style:italic;color:rgba(247,201,209,.6);font-size:15px;margin-top:8px}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 26px);z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:12px 20px;border-radius:999px;background:rgba(44,19,56,.92);border:1px solid rgba(230,194,127,.4);color:var(--cream);font-size:14px;
+  transition:opacity .35s, transform .35s;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.25s!important;transition-delay:0s!important}
+  .reveal{opacity:1;transform:none}
+}

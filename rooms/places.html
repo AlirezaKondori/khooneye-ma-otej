@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Places · Khooneye Ma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.map-box{position:relative;height:min(58svh,440px);border-radius:20px;overflow:hidden;border:1px solid rgba(230,194,127,.35);
+  box-shadow:0 18px 40px rgba(0,0,0,.5), 0 0 30px rgba(233,138,156,.12)}
+#map{position:absolute;inset:0;background:#15132b}
+.leaflet-container{font-family:var(--sans)}
+.leaflet-control-attribution{background:rgba(13,11,31,.7)!important;color:rgba(247,201,209,.6)!important;font-size:9px}
+.leaflet-control-attribution a{color:var(--gold)!important}
+.leaflet-bar a{background:rgba(44,19,56,.9)!important;color:var(--gold)!important;border-color:rgba(230,194,127,.25)!important;width:36px!important;height:36px!important;line-height:36px!important}
+.hm{background:none;border:0}
+.hm svg{width:34px;height:34px;fill:#e98a9c;filter:drop-shadow(0 0 6px rgba(233,138,156,.9)) drop-shadow(0 3px 3px rgba(0,0,0,.5));animation:beat 2.2s ease-in-out infinite;transform-origin:50% 60%}
+.hm.special svg{fill:#e6c27f;filter:drop-shadow(0 0 8px rgba(230,194,127,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.leaflet-popup-content-wrapper{background:linear-gradient(160deg,#2c1338,#151b3d);color:var(--blush);border:1px solid rgba(230,194,127,.35);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.leaflet-popup-tip{background:#22173a;border:1px solid rgba(230,194,127,.25)}
+.leaflet-popup-content{margin:12px 14px;width:210px!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--gold);font-size:20px;width:28px;height:28px}
+.pop .ph{width:100%;aspect-ratio:4/3;border-radius:8px;margin-bottom:8px}
+.pop b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;color:var(--cream)}
+.pop span{display:block;font-family:var(--letter);font-size:16px;line-height:1.35;color:rgba(247,201,209,.85);margin-top:3px}
+.places{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.place{display:flex;gap:12px;align-items:center;padding:10px;text-align:left;width:100%;transition:transform .2s}
+.place:active{transform:scale(.98)}
+.place .ph{flex:0 0 78px;height:78px;border-radius:12px}
+.place b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;color:var(--cream);line-height:1.2}
+.place span{display:block;font-family:var(--letter);font-size:16.5px;line-height:1.35;color:rgba(247,201,209,.8);margin-top:3px}
+.map-fail{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;color:rgba(247,201,209,.7);font-family:var(--serif);font-style:italic}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="page">
+  <div class="topbar"><a class="back" href="../">← Home 🏠</a></div>
+  <header class="page-head">
+    <span class="icon">📍</span>
+    <h1>Our Places</h1>
+    <div class="fa-title" lang="fa" dir="rtl">جاهای ما</div>
+    <p>Little pieces of the city that belong to us now.</p>
+  </header>
+  <div class="map-box reveal"><div id="map" aria-label="Map of our places"></div><div class="map-fail" id="mapFail">The map needs a connection. Our places are all below 🤍</div></div>
+  <div class="places" id="list"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="../content.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+  var places = (C.places || []).filter(function(p){ return p && p.name && isFinite(p.lat) && isFinite(p.lng); });
+  var special = /girlfriend|feelings|wallpaper/i;
+
+  $('#list').innerHTML = places.map(function(p, i){
+    return '<button class="place glass reveal" type="button" data-i="' + i + '">' + KM.photoHTML(p.photo, p.name) +
+      '<div><b>' + esc(p.name) + '</b><span>' + esc(p.note) + '</span></div></button>';
+  }).join('');
+
+  var markers = [];
+  if (window.L) {
+    var map = L.map('map', { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    places.forEach(function(p, i){
+      var icon = L.divIcon({ className: 'hm' + (special.test(p.note) ? ' special' : ''), html: KM.HEART, iconSize: [34, 34], iconAnchor: [17, 30], popupAnchor: [0, -26] });
+      var mk = L.marker([p.lat, p.lng], { icon: icon, title: p.name, riseOnHover: true }).addTo(map);
+      mk.bindPopup('<div class="pop">' + (p.photo ? KM.photoHTML(p.photo, p.name) : '') + '<b>' + esc(p.name) + '</b><span>' + esc(p.note) + '</span></div>', { maxWidth: 240, autoPanPadding: [20, 40] });
+      mk.on('popupopen', function(e){ KM.wirePhotos(e.popup.getElement()); });
+      markers.push(mk);
+    });
+    if (places.length) map.fitBounds(L.latLngBounds(places.map(function(p){ return [p.lat, p.lng]; })), { padding: [34, 34] });
+    else map.setView([49.31, -123.1], 11);
+    window.__map = map;
+    $('#list').addEventListener('click', function(e){
+      var b = e.target.closest('.place'); if (!b) return;
+      var i = +b.getAttribute('data-i'), p = places[i];
+      document.querySelector('.map-box').scrollIntoView({ behavior: KM.reduced ? 'auto' : 'smooth', block: 'center' });
+      map.flyTo([p.lat, p.lng], 15, { duration: KM.reduced ? 0 : 1.2 });
+      setTimeout(function(){ markers[i].openPopup(); }, KM.reduced ? 50 : 1300);
+    });
+  } else {
+    $('#mapFail').style.display = 'grid';
+  }
+
+  KM.wirePhotos(document);
+  KM.footer();
+  KM.reveal(document);
+})();
+</script>
+</body>
+</html>

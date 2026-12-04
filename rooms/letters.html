@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Open When… · Khooneye Ma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.env-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.env-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 2px 6px;transition:transform .2s}
+.env-item:active{transform:scale(.96)}
+.mini{position:relative;width:100%;aspect-ratio:10/7;border-radius:8px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.mini .b{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#5c1c37,#3e1029)}
+.mini .f{position:absolute;inset:0;border-radius:8px;background:linear-gradient(165deg,#8d3053 0%,#6c2142 60%,#5a1a37 100%);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.mini .fl{position:absolute;left:0;right:0;top:0;height:58%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#a3405f,#7d2949);clip-path:polygon(0 0,100% 0,50% 100%)}
+.mini .s{position:absolute;left:50%;top:58%;width:40px;height:40px;margin:-22px 0 0 -20px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  background:radial-gradient(circle at 34% 30%,#de5a70 0%,#a8213b 45%,#710f25 100%);box-shadow:0 3px 8px rgba(0,0,0,.45), inset 0 -3px 6px rgba(0,0,0,.35)}
+.env-item.read .mini .s{background:radial-gradient(circle at 34% 30%,#f6dfa8 0%,#c99a4b 60%,#8a6a2c 100%)}
+.env-item .t{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.3;color:var(--cream);margin-top:12px;padding:0 2px}
+.env-item .r{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:5px;opacity:0}
+.env-item.read .r{opacity:.7}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--st) + 20px) calc(var(--sr) + 18px) calc(var(--sb) + 20px) calc(var(--sl) + 18px);
+  background:rgba(8,6,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s, visibility 0s linear .45s}
+.ov.show{opacity:1;visibility:visible;transition:opacity .45s}
+.big{position:relative;width:min(300px,80vw);aspect-ratio:10/7;perspective:900px;transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s}
+.big .b{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#5c1c37,#3e1029)}
+.big .paper{position:absolute;left:7%;right:7%;top:6%;bottom:8%;z-index:2;border-radius:4px;background:var(--cream);transition:transform .9s cubic-bezier(.2,.8,.2,1) .7s}
+.big .f{position:absolute;inset:0;z-index:3;border-radius:8px;background:linear-gradient(165deg,#8d3053 0%,#6c2142 60%,#5a1a37 100%);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.big .fl{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:50% 0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#a3405f,#7d2949);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s cubic-bezier(.45,.05,.2,1) .2s}
+.big .s{position:absolute;left:50%;top:58%;width:60px;height:60px;margin:-32px 0 0 -30px;z-index:5;border-radius:50%;display:grid;place-items:center;font-size:26px;
+  background:radial-gradient(circle at 34% 30%,#de5a70 0%,#a8213b 45%,#710f25 100%);box-shadow:0 4px 10px rgba(0,0,0,.45), inset 0 -4px 8px rgba(0,0,0,.35);transition:transform .4s, opacity .4s}
+.big.open .s{transform:scale(1.3) rotate(-14deg);opacity:0}
+.big.open .fl{transform:rotateX(180deg)}
+.big.under .fl{z-index:1}
+.big.open .paper{transform:translateY(-55%)}
+.big.gone{transform:translateY(40px) scale(.9);opacity:0}
+.sheet{position:absolute;left:50%;top:50%;width:min(400px,calc(100vw - 36px));max-height:calc(100svh - var(--st) - var(--sb) - 120px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  transform:translate(-50%,-46%) scale(.92);opacity:0;pointer-events:none;transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+  border-radius:6px;padding:28px 24px 26px;color:var(--ink);background-color:var(--cream);
+  background-image:radial-gradient(130% 90% at 50% 0%, rgba(255,255,255,.6), transparent 60%), linear-gradient(180deg,#fdf7ec,#f3e6cf);
+  box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(201,154,75,.25), inset 0 0 50px rgba(180,130,80,.18)}
+.sheet.show{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.sheet .orn{display:block;text-align:center;font-size:30px}
+.sheet h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.3;text-align:center;color:#7a2c4a;margin:6px 0 4px}
+.sheet .rule{display:block;width:70px;height:1px;margin:10px auto 18px;background:linear-gradient(90deg,transparent,#c99a4b,transparent)}
+.sheet p{font-family:var(--letter);font-size:20px;line-height:1.6}
+.sheet .sig{font-family:var(--script);font-size:36px;color:#8a3150;text-align:right;margin-top:10px}
+.sheet .close{display:flex;justify-content:center;margin-top:14px}
+.sheet .close .btn{color:#8a3150;border-color:rgba(138,49,80,.35);background:rgba(138,49,80,.06);box-shadow:none}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main class="page">
+  <div class="topbar"><a class="back" href="../">← Home 🏠</a></div>
+  <header class="page-head">
+    <span class="icon">💌</span>
+    <h1>Open When…</h1>
+    <div class="fa-title" lang="fa" dir="rtl">نامه‌ها</div>
+    <p>Little letters for whenever you need me and I'm not right there.</p>
+  </header>
+  <div class="env-list" id="list"></div>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Letter">
+  <div class="big" id="big"><div class="b"></div><div class="paper"></div><div class="f"></div><div class="fl"></div><div class="s" id="bigSeal"></div></div>
+  <article class="sheet" id="sheet"></article>
+</div>
+
+<script src="../content.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+  var letters = (C.letters || []).filter(function(l){ return l && l.text; });
+  var read = KM.store.get('lettersRead', {});
+  var list = $('#list');
+  list.innerHTML = letters.map(function(l, i){
+    return '<button class="env-item reveal' + (read[l.title] ? ' read' : '') + '" type="button" data-i="' + i + '">' +
+      '<div class="mini"><div class="b"></div><div class="f"></div><div class="fl"></div><div class="s">' + esc(l.emoji || '💌') + '</div></div>' +
+      '<div class="t">' + esc(l.title) + '</div><div class="r">opened ✓</div></button>';
+  }).join('');
+
+  var ov = $('#ov'), big = $('#big'), sheet = $('#sheet'), timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function open(i){
+    var l = letters[i];
+    timers.forEach(clearTimeout); timers = [];
+    big.className = 'big'; sheet.classList.remove('show');
+    $('#bigSeal').textContent = l.emoji || '💌';
+    var text = esc(l.text);
+    var sig = '';
+    var mm = text.match(/\s+—\s*Alireza\s*$/);
+    if (mm) text = text.slice(0, mm.index);
+    sheet.innerHTML = '<span class="orn">' + esc(l.emoji || '💌') + '</span><h2>' + esc(l.title) + '</h2><span class="rule"></span>' +
+      '<p>' + text + '</p><div class="sig">— Alireza</div>' +
+      '<div class="close"><button class="btn" type="button" id="closeBtn">Fold it back up 🤍</button></div>';
+    sheet.scrollTop = 0;
+    ov.classList.add('show');
+    var fast = KM.reduced;
+    later(function(){ big.classList.add('open'); }, fast ? 0 : 350);
+    later(function(){ big.classList.add('under'); }, fast ? 0 : 800);
+    later(function(){ big.classList.add('gone'); sheet.classList.add('show'); }, fast ? 50 : 1700);
+    later(function(){ var r = sheet.getBoundingClientRect(); KM.burst(r.left + r.width/2, r.top + 30, 10, true); }, fast ? 60 : 2000);
+    $('#closeBtn').addEventListener('click', close);
+    read[l.title] = true; KM.store.set('lettersRead', read);
+    var btn = list.querySelector('[data-i="' + i + '"]'); if (btn) btn.classList.add('read');
+  }
+  function close(){ timers.forEach(clearTimeout); timers = []; ov.classList.remove('show'); }
+  list.addEventListener('click', function(e){ var b = e.target.closest('.env-item'); if (b) open(+b.getAttribute('data-i')); });
+  ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+
+  KM.footer();
+  KM.reveal(document);
+})();
+</script>
+</body>
+</html>

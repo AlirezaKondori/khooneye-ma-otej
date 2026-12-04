@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>Khooneye Ma · خونه‌ی ما</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ---------- hero ---------- */
+.hero{text-align:center;padding-top:14px}
+.house{width:62px;height:62px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 18px rgba(230,194,127,.45));animation:rise 1s ease both}
+.house .door-glow{animation:pulse 2.6s ease-in-out infinite}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(54px,17vw,72px);line-height:1.05;color:var(--blush);text-shadow:0 0 26px rgba(233,138,156,.5);animation:glowIn 1.6s ease .2s both}
+.hero .fa-title{font-family:var(--fa-script);font-weight:700;color:var(--gold);font-size:clamp(28px,8.5vw,36px);margin-top:2px;text-shadow:0 0 20px rgba(230,194,127,.35);animation:glowIn 1.6s ease .7s both}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(19px,5.6vw,22px);color:var(--cream);margin-top:18px;animation:rise 1.2s ease 1.2s both}
+.hero .sub-fa{font-family:var(--fa);font-weight:300;font-size:17px;color:var(--gold);margin-top:6px;opacity:.9;animation:rise 1.2s ease 1.5s both}
+.hero-photo{width:min(250px,64vw);margin:28px auto 6px;padding:10px 10px 40px;background:#fbf6ee;border-radius:3px;position:relative;
+  box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 40px rgba(233,138,156,.15);transform:rotate(-2.5deg);animation:rise 1.2s ease 1.7s both}
+.hero-photo .ph{aspect-ratio:.82;border-radius:1px}
+.hero-photo .cap{position:absolute;left:0;right:0;bottom:8px;font-family:var(--script);font-size:24px;color:#8a3150}
+
+/* ---------- counters ---------- */
+.together{padding:22px 16px 20px;text-align:center;margin-top:30px}
+.together .label{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,201,209,.6)}
+.together .label-fa{font-family:var(--fa);font-size:14px;color:var(--gold);margin-top:4px;opacity:.85}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.clock div{padding:12px 2px 10px;border-radius:14px;background:rgba(13,11,31,.45);border:1px solid rgba(230,194,127,.18)}
+.clock b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(24px,7.6vw,32px);line-height:1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(110deg,#c99a4b 0%,#f6dfa8 40%,#fff3d6 50%,#e6c27f 60%,#d98a98 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.clock small{display:block;margin-top:6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,201,209,.55)}
+.ym{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--cream)}
+.countdowns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cd{padding:16px 12px 14px;text-align:center}
+.cd .t{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.3;color:var(--blush);min-height:40px;display:flex;align-items:center;justify-content:center}
+.cd .v{font-family:var(--serif);font-size:clamp(17px,5vw,20px);color:var(--gold);margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd .d{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,201,209,.5);margin-top:6px}
+.cd.year{grid-column:1 / -1}
+.cd.year .t{min-height:0}
+
+/* ---------- chapter doors ---------- */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.door{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;aspect-ratio:.62;padding:12px 6px 14px;
+  border-radius:999px 999px 14px 14px;background:linear-gradient(170deg,#8d3053 0%,#5a1a37 70%,#3e1029 100%);
+  border:1px solid rgba(230,194,127,.45);box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 0 0 5px rgba(13,11,31,.25), inset 0 0 26px rgba(233,138,156,.18);
+  transition:transform .25s ease, box-shadow .3s}
+.door:active{transform:scale(.96)}
+.door::before{content:"";position:absolute;left:18%;right:18%;top:12%;height:30%;border-radius:999px 999px 6px 6px;border:1px solid rgba(230,194,127,.3);background:rgba(230,194,127,.06)}
+.door::after{content:"";position:absolute;right:16%;top:56%;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.door .em{position:absolute;top:17%;left:0;right:0;font-size:26px;line-height:1}
+.door .nm{font-family:var(--serif);font-size:15px;color:var(--cream);line-height:1.15}
+.door .fa{font-size:12px;color:var(--gold);margin-top:3px}
+.door .when{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,201,209,.65);margin-top:5px;line-height:1.3}
+.door.open{animation:doorGlow 3s ease-in-out infinite}
+@keyframes doorGlow{0%,100%{box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 0 0 5px rgba(13,11,31,.25), inset 0 0 26px rgba(233,138,156,.18)}50%{box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 0 0 5px rgba(13,11,31,.25), inset 0 0 26px rgba(233,138,156,.18), 0 0 24px rgba(233,138,156,.45)}}
+.door.new::before{background:rgba(230,194,127,.18)}
+.door .badge{position:absolute;top:-6px;right:-4px;padding:3px 8px;border-radius:999px;background:var(--gold);color:var(--night);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.door.locked{background:linear-gradient(170deg,#2f2347 0%,#1c1838 70%,#151330 100%);border-color:rgba(247,201,209,.18);box-shadow:0 10px 22px rgba(0,0,0,.4), inset 0 0 0 5px rgba(13,11,31,.25)}
+.door.locked::after{background:rgba(247,201,209,.35);box-shadow:none}
+.door.locked .nm{color:rgba(247,201,209,.7)}
+.door.locked .em{opacity:.85}
+.door.shake{animation:shake .55s ease}
+
+/* ---------- rooms ---------- */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.room{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:128px;padding:16px 10px;transition:transform .2s}
+.room:active{transform:scale(.96)}
+.room .em{font-size:32px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 0 10px rgba(233,138,156,.35))}
+.room .nm{font-family:var(--serif);font-size:17px;color:var(--cream)}
+.room .fa{font-size:14px;color:var(--gold);margin-top:4px}
+
+/* ---------- songs / gallery ---------- */
+.songs{display:flex;flex-direction:column;gap:12px}
+.song{padding:14px}
+.song .m{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.song .n{font-family:var(--serif);font-size:18px;color:var(--cream);margin-top:4px}
+.song .a{font-size:14px;color:rgba(247,201,209,.7)}
+.song iframe{width:100%;height:80px;border:0;border-radius:12px;margin-top:10px}
+.song .yt{margin-top:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery .ph{aspect-ratio:1;border-radius:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<main class="page">
+  <section class="hero">
+    <svg class="house" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dfa8"/><stop offset=".6" stop-color="#e6c27f"/><stop offset="1" stop-color="#e98a9c"/></linearGradient></defs>
+      <path d="M8 30 32 9l24 21" fill="none" stroke="url(#hg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 27v26h36V27" fill="none" stroke="url(#hg)" stroke-width="3" stroke-linejoin="round"/>
+      <path class="door-glow" fill="#e98a9c" d="M32 46.5s-6.4-3.9-8.2-7.8c-1.2-2.9.7-6.3 3.9-6.3 1.8 0 3 1 4.3 2.6 1.4-1.6 2.6-2.6 4.4-2.6 3.2 0 5 3.4 3.8 6.3-1.8 3.9-8.2 7.8-8.2 7.8z"/>
+    </svg>
+    <h1 id="title"></h1>
+    <div class="fa-title" id="titleFa" lang="fa" dir="rtl"></div>
+    <p class="sub" id="sub"></p>
+    <p class="sub-fa" id="subFa" lang="fa" dir="rtl"></p>
+    <figure class="hero-photo" id="hero"></figure>
+  </section>
+
+  <section class="together glass reveal" aria-live="off">
+    <div class="label">Together for</div>
+    <div class="label-fa" lang="fa" dir="rtl">با هم بودیم، تا الان</div>
+    <div class="clock">
+      <div><b id="cD">0</b><small>days</small></div>
+      <div><b id="cH">00</b><small>hours</small></div>
+      <div><b id="cM">00</b><small>minutes</small></div>
+      <div><b id="cS">00</b><small>seconds</small></div>
+    </div>
+    <div class="ym" id="ym"></div>
+  </section>
+
+  <div class="countdowns">
+    <div class="cd glass reveal"><div class="t" id="nextLabel"></div><div class="v" id="nextVal"></div><div class="d" id="nextDate"></div></div>
+    <div class="cd glass reveal" id="pctCard"><div class="t">This month of us</div><div class="v" id="pctVal"></div><div class="d">done, so far 🤍</div></div>
+    <div class="cd glass year reveal"><div class="t" id="yearLabel"></div><div class="v" id="yearVal"></div><div class="d" id="yearDate"></div></div>
+  </div>
+
+  <h2 class="section-title reveal">Our chapters</h2>
+  <div class="section-sub reveal" lang="fa" dir="rtl">فصل‌های ما</div>
+  <div class="doors reveal" id="doors"></div>
+
+  <h2 class="section-title reveal">Rooms of the house</h2>
+  <div class="section-sub reveal" lang="fa" dir="rtl">اتاق‌های خونه</div>
+  <nav class="rooms" id="rooms">
+    <a class="room glass reveal" href="rooms/letters.html"><span class="em">💌</span><span class="nm">Open When…</span><span class="fa" lang="fa" dir="rtl">نامه‌ها</span></a>
+    <a class="room glass reveal" href="rooms/jar.html"><span class="em">🫙</span><span class="nm">Reasons Jar</span><span class="fa" lang="fa" dir="rtl">شیشه‌ی دلیل‌ها</span></a>
+    <a class="room glass reveal" href="rooms/story.html"><span class="em">📖</span><span class="nm">Our Story</span><span class="fa" lang="fa" dir="rtl">داستان ما</span></a>
+    <a class="room glass reveal" href="rooms/places.html"><span class="em">📍</span><span class="nm">Our Places</span><span class="fa" lang="fa" dir="rtl">جاهای ما</span></a>
+    <a class="room glass reveal" href="rooms/bucket.html"><span class="em">🌍</span><span class="nm">Bucket List</span><span class="fa" lang="fa" dir="rtl">رویاهامون</span></a>
+    <a class="room glass reveal" href="rooms/words.html"><span class="em">💬</span><span class="nm">Our Words</span><span class="fa" lang="fa" dir="rtl">کلمه‌های ما</span></a>
+  </nav>
+
+  <section id="songsSec" hidden>
+    <h2 class="section-title">Song of the month</h2>
+    <div class="section-sub" lang="fa" dir="rtl">آهنگِ ماه</div>
+    <div class="songs" id="songs"></div>
+  </section>
+
+  <section id="gallerySec" hidden>
+    <h2 class="section-title">A few more of us</h2>
+    <div class="section-sub" lang="fa" dir="rtl">ما دو تا</div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<script src="content.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  var C = KM.C, esc = KM.esc, $ = KM.$;
+  KM.initBackground();
+
+  /* ---------- hero text ---------- */
+  var H = C.home || {};
+  $('#title').textContent = H.title || '';
+  $('#titleFa').textContent = H.titleFa || '';
+  $('#sub').textContent = H.subtitle || '';
+  $('#subFa').textContent = '«' + (H.subtitleFa || '') + '»';
+  $('#hero').innerHTML = KM.photoHTML(H.heroPhoto, 'Us') + '<figcaption class="cap">' + esc((C.her||{}).en) + ' & ' + esc((C.me||{}).en) + '</figcaption>';
+  $('#yearLabel').textContent = H.yearLabel || '';
+
+  /* ---------- counters ---------- */
+  var START = KM.start();
+  var YEAR = KM.monthiversary(12);
+  $('#yearDate').textContent = KM.fmtDate(YEAR) + ' · 9:30 PM';
+  function span(ms){
+    ms = Math.max(0, ms);
+    var s = Math.floor(ms / 1000);
+    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  }
+  function short(t){ return t.d + 'd ' + KM.pad(t.h) + 'h ' + KM.pad(t.m) + 'm ' + KM.pad(t.s) + 's'; }
+  function monthName(n){ return n === 12 ? '1 year' : n % 12 === 0 ? (n / 12) + ' years' : n + ' months'; }
+  function tick(){
+    var now = new Date();
+    var t = span(now - START);
+    $('#cD').textContent = t.d.toLocaleString('en-US');
+    $('#cH').textContent = KM.pad(t.h);
+    $('#cM').textContent = KM.pad(t.m);
+    $('#cS').textContent = KM.pad(t.s);
+
+    var n = KM.monthsTogether(now);
+    var last = KM.monthiversary(n), next = KM.monthiversary(n + 1);
+    var days = Math.floor((now - last) / 86400000);
+    $('#ym').textContent = n + (n === 1 ? ' month, ' : ' months, ') + days + (days === 1 ? ' day' : ' days') + ' 🤍';
+
+    $('#nextLabel').textContent = 'Until ' + monthName(n + 1) + ' ✨';
+    $('#nextVal').textContent = short(span(next - now));
+    $('#nextDate').textContent = KM.fmtDate(next);
+    $('#pctVal').textContent = Math.min(100, Math.floor((now - last) / (next - last) * 100)) + '%';
+
+    if (now < YEAR) $('#yearVal').textContent = short(span(YEAR - now));
+    else { $('#yearLabel').textContent = 'One whole year of us 🎉'; $('#yearVal').textContent = 'and counting…'; }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- chapter doors ---------- */
+  var chapters = (C.chapters || []).slice().sort(function(a, b){ return a.months - b.months; });
+  var byMonth = {}; chapters.forEach(function(c){ byMonth[c.months] = c; });
+  var maxMonth = Math.max(12, chapters.length ? chapters[chapters.length - 1].months : 0);
+  var firstMonth = chapters.length ? chapters[0].months : 1;
+  var preview = /[?&]preview\b/.test(location.search);
+  var now = new Date();
+  var current = KM.monthsTogether(now);
+  var html = '';
+  for (var m = firstMonth; m <= maxMonth; m++) {
+    var ch = byMonth[m];
+    var label = m === 12 ? '1 year' : m + ' months';
+    var faNum = String(m).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+    var opens = ch && ch.opensOn ? KM.parseDay(ch.opensOn) : KM.monthiversaryDay(m);
+    var isOpen = ch && (preview || !ch.opensOn || now >= opens);
+    if (isOpen) {
+      var href = ch.url ? ch.url : 'chapter.html?m=' + m;
+      var isNew = m === current || m === current + 1;
+      html += '<a class="door open' + (isNew ? ' new' : '') + '" href="' + esc(href) + '">' +
+        (isNew && !ch.url ? '<span class="badge">new</span>' : '') +
+        '<span class="em">' + esc(ch.emoji || '💗') + '</span>' +
+        '<span class="nm">' + esc(label) + '</span>' +
+        '<span class="fa" lang="fa" dir="rtl">' + esc(ch.titleFa || (faNum + ' ماهِ ما')) + '</span></a>';
+    } else {
+      var msg = now >= opens ? 'Coming soon 🤍' : 'Opens ' + KM.fmtDate(opens);
+      html += '<button class="door locked" type="button" data-msg="' + esc(msg) + '" aria-label="' + esc(label + ', locked. ' + msg) + '">' +
+        '<span class="em">🔒</span>' +
+        '<span class="nm">' + esc(label) + '</span>' +
+        '<span class="when">' + esc(msg) + '</span></button>';
+    }
+  }
+  $('#doors').innerHTML = html;
+  $('#doors').addEventListener('click', function(e){
+    var d = e.target.closest('.door.locked');
+    if (!d) return;
+    d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+    if (navigator.vibrate) try { navigator.vibrate(30); } catch(_){}
+    KM.toast('Not yet, azizam 🔒 ' + d.getAttribute('data-msg'));
+  });
+
+  /* ---------- songs (hidden unless filled) ---------- */
+  var songs = (C.songs || []).filter(function(s){ return s && (s.spotify || s.youtube || s.title); });
+  if (songs.length) {
+    $('#songsSec').hidden = false;
+    $('#songs').innerHTML = songs.map(function(s){
+      var embed = '';
+      var sp = s.spotify && String(s.spotify).match(/track[\/:]([A-Za-z0-9]+)/);
+      if (sp) embed = '<iframe loading="lazy" allow="encrypted-media" src="https://open.spotify.com/embed/track/' + sp[1] + '?theme=0" title="' + esc(s.title || 'Song') + '"></iframe>';
+      else if (s.youtube) embed = '<div class="yt"><a class="btn ghost" href="' + esc(s.youtube) + '" target="_blank" rel="noopener">▶ Listen</a></div>';
+      return '<div class="song glass"><div class="m">' + esc(s.month || '') + '</div><div class="n">' + esc(s.title || '') + '</div><div class="a">' + esc(s.artist || '') + '</div>' + embed + '</div>';
+    }).join('');
+  }
+
+  /* ---------- gallery (optional) ---------- */
+  var gal = (C.gallery || []).filter(Boolean);
+  if (gal.length) {
+    $('#gallerySec').hidden = false;
+    $('#gallery').innerHTML = gal.map(function(f){ return KM.photoHTML(f, 'Us'); }).join('');
+    KM.$$('#gallery .ph img').forEach(function(img){ img.addEventListener('error', function(){ img.parentNode.remove(); }); });
+  }
+
+  KM.wirePhotos(document);
+  KM.footer();
+  KM.reveal(document);
+})();
+</script>
+</body>
+</html>
